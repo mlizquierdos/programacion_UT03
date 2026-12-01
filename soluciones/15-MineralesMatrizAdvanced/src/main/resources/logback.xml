@@ -1,0 +1,26 @@
+<configuration>
+  <!-- Destino 1: la consola, pero SOLO avisos y errores (WARN o superior) -->
+  <appender name="CONSOLA" class="ch.qos.logback.core.ConsoleAppender">
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+      <level>WARN</level>
+    </filter>
+    <encoder>
+      <pattern>[%d{HH:mm:ss} %highlight(%-5level)] %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- Destino 2: un fichero que cambia cada día (log-AAAA-MM-DD.txt) con TODO desde DEBUG -->
+  <appender name="FICHERO" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>log-%d{yyyy-MM-dd}.txt</fileNamePattern>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%-5level] %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="DEBUG">
+    <appender-ref ref="CONSOLA" />
+    <appender-ref ref="FICHERO" />
+  </root>
+</configuration>
