@@ -1,0 +1,13 @@
+<configuration>
+  <!-- Destino: la consola, con hora, nivel, clase y mensaje -->
+  <appender name="CONSOLA" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} %highlight(%-5level) %cyan(%logger{20}) - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- Nivel mínimo: TRACE para ver todos los niveles en el ejemplo -->
+  <root level="TRACE">
+    <appender-ref ref="CONSOLA" />
+  </root>
+</configuration>
